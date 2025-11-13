@@ -1,0 +1,27 @@
+<div class="pokemon-list">
+  <h1>Pokédex</h1>
+  
+  <div *ngIf="loading" class="loading">
+    Loading Pokémon...
+  </div>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && !error" class="pokemon-grid">
+    <div 
+      *ngFor="let pokemon of pokemons" 
+      class="pokemon-card"
+      [routerLink]="['/pokemon', pokemon.id]"
+    >
+      <img 
+        [src]="pokemon.image" 
+        [alt]="pokemon.name"
+        class="pokemon-image"
+      >
+      <h3>{{ pokemon.name | titlecase }}</h3>
+      <p>#{{ pokemon.id }}</p>
+    </div>
+  </div>
+</div>

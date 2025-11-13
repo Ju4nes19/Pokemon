@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
-import { Pokemon, PokemonListResponse, PokemonListItem } from '../../features/pokemon/models/pokemon.model';
 
 @Injectable({
   providedIn: 'root'
@@ -11,12 +10,12 @@ export class PokemonService {
 
   constructor(private http: HttpClient) { }
 
-  getPokemonList(limit: number = 20, offset: number = 0): Observable<PokemonListResponse> {
-    return this.http.get<PokemonListResponse>(`${this.baseUrl}/pokemon?limit=${limit}&offset=${offset}`)
+  getPokemonList(limit: number = 20, offset: number = 0): Observable<any> {
+    return this.http.get<any>(`${this.baseUrl}/pokemon?limit=${limit}&offset=${offset}`)
       .pipe(
         map(response => ({
           ...response,
-          results: response.results.map(pokemon => ({
+          results: response.results.map((pokemon: any) => ({
             ...pokemon,
             id: this.extractPokemonId(pokemon.url),
             image: this.getPokemonImage(this.extractPokemonId(pokemon.url))
@@ -25,12 +24,8 @@ export class PokemonService {
       );
   }
 
-  getPokemonById(id: number): Observable<Pokemon> {
-    return this.http.get<Pokemon>(`${this.baseUrl}/pokemon/${id}`);
-  }
-
-  getPokemonByName(name: string): Observable<Pokemon> {
-    return this.http.get<Pokemon>(`${this.baseUrl}/pokemon/${name}`);
+  getPokemonById(id: number): Observable<any> {
+    return this.http.get<any>(`${this.baseUrl}/pokemon/${id}`);
   }
 
   private extractPokemonId(url: string): number {
