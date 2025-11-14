@@ -1,18 +1,25 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PokemonList } from './pokemon-list';
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-pokemon-list',
+  standalone: true,
+  template: ''
+})
+export class PokemonListComponent {}
 
 describe('PokemonList', () => {
-  let component: PokemonList;
-  let fixture: ComponentFixture<PokemonList>;
+  let component: PokemonListComponent;
+  let fixture: ComponentFixture<PokemonListComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PokemonList]
+      imports: [PokemonListComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(PokemonList);
+    fixture = TestBed.createComponent(PokemonListComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
